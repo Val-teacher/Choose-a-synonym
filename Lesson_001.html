@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+<meta charset='UTF-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1.0'>
+<title>English Synonym Practice — Lesson 1</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 30px; background-color: #f9f9f9; }
+h1 { color: #333; }
+.question { margin-bottom: 18px; }
+.option { display: block; margin: 6px 0; padding: 8px; border: 1px solid #ccc; border-radius: 5px; background-color: #fff; cursor: pointer; width: fit-content; }
+.option:hover { background-color: #eee; }
+.correct { background-color: #c8e6c9 !important; }
+.incorrect { background-color: #ffcdd2 !important; }
+</style>
+</head>
+<body>
+<h1>English Synonym Practice — Lesson 1</h1>
+<p>Choose the word that is the closest synonym.</p>
+<div class='question'>
+<strong>1. Big</strong>
+<div class='option' data-correct='true'>Large</div>
+<div class='option'>Run</div>
+<div class='option'>Smart</div>
+</div>
+<div class='question'>
+<strong>2. Small</strong>
+<div class='option'>Strong</div>
+<div class='option'>Normal</div>
+<div class='option' data-correct='true'>Little</div>
+</div>
+<div class='question'>
+<strong>3. Quick</strong>
+<div class='option'>Light</div>
+<div class='option' data-correct='true'>Fast</div>
+<div class='option'>Kind</div>
+</div>
+<div class='question'>
+<strong>4. Slow</strong>
+<div class='option' data-correct='true'>Unhurried</div>
+<div class='option'>Eat</div>
+<div class='option'>Work</div>
+</div>
+<div class='question'>
+<strong>5. Happy</strong>
+<div class='option'>Singer</div>
+<div class='option'>Help</div>
+<div class='option' data-correct='true'>Glad</div>
+</div>
+<div class='question'>
+<strong>6. Sad</strong>
+<div class='option'>Lose</div>
+<div class='option' data-correct='true'>Unhappy</div>
+<div class='option'>Finish</div>
+</div>
+<div class='question'>
+<strong>7. Angry</strong>
+<div class='option' data-correct='true'>Mad</div>
+<div class='option'>Brave</div>
+<div class='option'>Dangerous</div>
+</div>
+<div class='question'>
+<strong>8. Calm</strong>
+<div class='option'>Front</div>
+<div class='option'>Dumb</div>
+<div class='option' data-correct='true'>Tranquil</div>
+</div>
+<div class='question'>
+<strong>9. Strong</strong>
+<div class='option'>Artist</div>
+<div class='option' data-correct='true'>Powerful</div>
+<div class='option'>Serious</div>
+</div>
+<div class='question'>
+<strong>10. Weak</strong>
+<div class='option' data-correct='true'>Feeble</div>
+<div class='option'>Polite</div>
+<div class='option'>Head</div>
+</div>
+
+<script>
+  document.querySelectorAll('.option').forEach(option => {
+    option.addEventListener('click', function() {
+      const parent = option.parentElement;
+      parent.querySelectorAll('.option').forEach(o => o.classList.remove('correct', 'incorrect'));
+      if (option.hasAttribute('data-correct')) {
+        option.classList.add('correct');
+      } else {
+        option.classList.add('incorrect');
+      }
+    });
+  });
+</script>
+
+</body></html>
