@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест по временам английского</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f9;
+      --panel: #ffffff;
+      --ink: #20242c;
+      --muted: #657083;
+      --line: #dce1e8;
+      --accent: #2f6fed;
+      --accent-soft: #eaf1ff;
+      --good: #16864a;
+      --good-bg: #e8f7ef;
+      --bad: #c03232;
+      --bad-bg: #fdecec;
+      --shadow: 0 18px 45px rgba(28, 39, 58, 0.10);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.86), rgba(246,247,249,0.92)),
+        url("https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1800&q=80") center / cover fixed;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 32px 0;
+    }
+
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 20px;
+      align-items: end;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      margin: 0;
+      max-width: 720px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .score {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(82px, 1fr));
+      gap: 8px;
+      min-width: 310px;
+    }
+
+    .score div {
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      box-shadow: 0 8px 22px rgba(28, 39, 58, 0.06);
+    }
+
+    .score span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    .score strong {
+      display: block;
+      margin-top: 2px;
+      font-size: 22px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 16px;
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress {
+      flex: 1;
+      height: 10px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #edf0f4;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      background: linear-gradient(90deg, #2f6fed, #21a67a);
+      transition: width 220ms ease;
+    }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .reset {
+      min-height: 40px;
+      padding: 0 14px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .questions {
+      display: grid;
+      gap: 14px;
+    }
+
+    .question {
+      background: rgba(255,255,255,0.96);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+    }
+
+    .question.correct {
+      background: var(--good-bg);
+      border-color: rgba(22, 134, 74, 0.45);
+    }
+
+    .question.wrong {
+      background: var(--bad-bg);
+      border-color: rgba(192, 50, 50, 0.45);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .sentence {
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+      font-size: clamp(18px, 2.2vw, 24px);
+      line-height: 1.35;
+    }
+
+    .blank {
+      display: inline-flex;
+      min-width: 132px;
+      min-height: 38px;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #9aa6b8;
+      border-radius: 8px;
+      padding: 4px 12px;
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      transition: border-color 180ms ease, color 180ms ease;
+    }
+
+    .correct .blank {
+      border-color: var(--good);
+      color: var(--good);
+    }
+
+    .wrong .blank {
+      border-color: var(--bad);
+      color: var(--bad);
+    }
+
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .option {
+      min-height: 42px;
+      padding: 0 14px;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(28, 39, 58, 0.06);
+    }
+
+    .option:hover:not(:disabled),
+    .option:focus-visible {
+      outline: 0;
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option:disabled {
+      cursor: default;
+      opacity: 0.68;
+    }
+
+    .option.selected.correct-choice {
+      background: var(--good);
+      border-color: var(--good);
+      color: #fff;
+      opacity: 1;
+    }
+
+    .option.selected.wrong-choice {
+      background: var(--bad);
+      border-color: var(--bad);
+      color: #fff;
+      opacity: 1;
+    }
+
+    .feedback {
+      display: none;
+      margin: 12px 0 0;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .answered .feedback {
+      display: block;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        width: min(100% - 20px, 1120px);
+        padding: 18px 0;
+      }
+
+      .topbar {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+
+      .score {
+        min-width: 0;
+      }
+
+      .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .reset {
+        width: 100%;
+      }
+
+      .question {
+        padding: 14px;
+      }
+
+      .option {
+        flex: 1 1 45%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="topbar" aria-label="Заголовок и счет">
+      <div>
+        <h1>Тест по временам английского</h1>
+        <p class="subtitle">Выберите правильный вариант. Он вставится в предложение: верный ответ подсветит карточку зеленым, неверный - красным.</p>
+      </div>
+      <div class="score" aria-live="polite">
+        <div><span>Верно</span><strong id="correctCount">0</strong></div>
+        <div><span>Ошибки</span><strong id="wrongCount">0</strong></div>
+        <div><span>Готово</span><strong id="doneCount">0/10</strong></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Прогресс">
+      <div class="progress" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <button class="reset" type="button" id="resetButton">Сбросить ответы</button>
+    </section>
+
+    <section class="questions" id="questions" aria-label="Вопросы теста"></section>
+  </main>
+
+  <script>
+    const questions = [
+      {
+        topic: "Present Simple",
+        before: "She",
+        after: "coffee every morning.",
+        options: ["drink", "drinks", "is drinking", "drank"],
+        answer: "drinks",
+        explanation: "Every morning показывает регулярное действие, поэтому нужен Present Simple: she drinks."
+      },
+      {
+        topic: "Present Continuous",
+        before: "Look! The children",
+        after: "football in the park.",
+        options: ["play", "played", "are playing", "have played"],
+        answer: "are playing",
+        explanation: "Look! указывает на действие прямо сейчас, поэтому используется Present Continuous."
+      },
+      {
+        topic: "Past Simple",
+        before: "We",
+        after: "a new grammar rule yesterday.",
+        options: ["learn", "learned", "are learning", "have learned"],
+        answer: "learned",
+        explanation: "Yesterday обозначает завершенное время в прошлом, значит нужен Past Simple."
+      },
+      {
+        topic: "Past Continuous",
+        before: "I",
+        after: "when you called me.",
+        options: ["slept", "sleep", "was sleeping", "have slept"],
+        answer: "was sleeping",
+        explanation: "Действие длилось в определенный момент прошлого: was sleeping."
+      },
+      {
+        topic: "Present Perfect",
+        before: "They",
+        after: "this film three times.",
+        options: ["saw", "have seen", "see", "are seeing"],
+        answer: "have seen",
+        explanation: "Опыт к настоящему моменту передается через Present Perfect: have seen."
+      },
+      {
+        topic: "Future Simple",
+        before: "I think it",
+        after: "tomorrow.",
+        options: ["rains", "rained", "will rain", "is raining"],
+        answer: "will rain",
+        explanation: "I think часто вводит прогноз, поэтому подходит Future Simple: will rain."
+      },
+      {
+        topic: "Going to",
+        before: "Be careful! You",
+        after: "that glass.",
+        options: ["are going to drop", "dropped", "drop", "have dropped"],
+        answer: "are going to drop",
+        explanation: "Когда видно, что что-то вот-вот произойдет, используется be going to."
+      },
+      {
+        topic: "Past Perfect",
+        before: "By the time we arrived, the train",
+        after: ".",
+        options: ["left", "has left", "had left", "was leaving"],
+        answer: "had left",
+        explanation: "Одно действие произошло раньше другого в прошлом, поэтому нужен Past Perfect."
+      },
+      {
+        topic: "Present Perfect Continuous",
+        before: "She",
+        after: "English for two years.",
+        options: ["studies", "has been studying", "studied", "is studying"],
+        answer: "has been studying",
+        explanation: "For two years подчеркивает длительность действия до настоящего момента."
+      },
+      {
+        topic: "Future Continuous",
+        before: "At 8 p.m. tonight, I",
+        after: "my homework.",
+        options: ["will do", "will be doing", "did", "have done"],
+        answer: "will be doing",
+        explanation: "At 8 p.m. tonight обозначает процесс в конкретный момент будущего."
+      }
+    ];
+
+    const questionsNode = document.querySelector("#questions");
+    const correctCountNode = document.querySelector("#correctCount");
+    const wrongCountNode = document.querySelector("#wrongCount");
+    const doneCountNode = document.querySelector("#doneCount");
+    const progressFillNode = document.querySelector("#progressFill");
+    const resetButton = document.querySelector("#resetButton");
+    const state = new Array(questions.length).fill(null);
+
+    function renderQuestions() {
+      questionsNode.innerHTML = questions.map((question, index) => `
+        <article class="question" data-index="${index}">
+          <div class="meta">
+            <span>Вопрос ${index + 1}</span>
+          </div>
+          <p class="sentence">
+            <span>${question.before}</span>
+            <span class="blank" data-blank>${state[index]?.choice || "..."}</span>
+            <span>${question.after}</span>
+          </p>
+          <div class="options">
+            ${question.options.map(option => `
+              <button class="option" type="button" data-choice="${option}">${option}</button>
+            `).join("")}
+          </div>
+          <p class="feedback">${question.explanation}</p>
+        </article>
+      `).join("");
+      syncStateToDom();
+    }
+
+    function syncStateToDom() {
+      document.querySelectorAll(".question").forEach(card => {
+        const index = Number(card.dataset.index);
+        const answer = state[index];
+        const buttons = card.querySelectorAll(".option");
+
+        card.classList.toggle("answered", Boolean(answer));
+        card.classList.toggle("correct", answer?.isCorrect === true);
+        card.classList.toggle("wrong", answer?.isCorrect === false);
+
+        buttons.forEach(button => {
+          const selected = answer?.choice === button.dataset.choice;
+          button.disabled = Boolean(answer);
+          button.classList.toggle("selected", selected);
+          button.classList.toggle("correct-choice", selected && answer?.isCorrect);
+          button.classList.toggle("wrong-choice", selected && answer?.isCorrect === false);
+        });
+      });
+      updateScore();
+    }
+
+    function updateScore() {
+      const answered = state.filter(Boolean);
+      const correct = answered.filter(item => item.isCorrect).length;
+      const wrong = answered.length - correct;
+
+      correctCountNode.textContent = correct;
+      wrongCountNode.textContent = wrong;
+      doneCountNode.textContent = `${answered.length}/${questions.length}`;
+      progressFillNode.style.width = `${(answered.length / questions.length) * 100}%`;
+    }
+
+    questionsNode.addEventListener("click", event => {
+      const button = event.target.closest("[data-choice]");
+      if (!button) return;
+
+      const card = button.closest(".question");
+      const index = Number(card.dataset.index);
+      if (state[index]) return;
+
+      const choice = button.dataset.choice;
+      state[index] = {
+        choice,
+        isCorrect: choice === questions[index].answer
+      };
+
+      card.querySelector("[data-blank]").textContent = choice;
+      syncStateToDom();
+    });
+
+    resetButton.addEventListener("click", () => {
+      state.fill(null);
+      renderQuestions();
+    });
+
+    renderQuestions();
+  </script>
+</body>
+</html>
